@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.rectopages/mcp",
+  "title": "RectoPages",
+  "description": "Official remote MCP server for RectoPages, an India-focused local business discovery and management directory.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.rectopages.com/mcp",
+  "repository": {
+    "url": "https://github.com/rectopages/rectopages-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.rectopages.com/mcp"
+    }
+  ]
+}

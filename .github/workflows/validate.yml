@@ -1,0 +1,34 @@
+name: Validate Repository
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate JSON files
+        run: |
+          python3 -c '
+          import json, glob
+          for path in ["server.json"] + glob.glob("examples/*.json"):
+              with open(path) as f:
+                  json.load(f)
+              print("Valid JSON:", path)
+          '
+
+      - name: Check for forbidden private files or secrets
+        run: |
+          if [ -d "docs/internal" ]; then
+            echo "ERROR: docs/internal must not be committed to the public repository"
+            exit 1
+          fi
+          if git ls-files | grep -E "^\.env|\.pem$|\.key$|credentials\.json"; then
+            echo "ERROR: sensitive file tracked in git"
+            exit 1
+          fi
